@@ -1,4 +1,5 @@
 import { battlefieldFor } from '../game/battlefields.js';
+import { windScaleFor } from '../game/difficulty.js';
 import { PLANET_OWNER_NAMES, PLANET_OWNERS, POPULATION_CHANGE_FRACTION_PER_YEAR, yearsUntilCollapse } from '../game/energy.js';
 import { CoursePreview } from './course-preview.js';
 import { MobileMapPanels } from './mobile-map-panels.js';
@@ -33,9 +34,10 @@ function stabilityTrend(planet, decayFraction) {
   return planet.inhabitants ? 'Population steady' : 'Uninhabited';
 }
 
-function courseConditions(profile) {
+function courseConditions(profile, difficulty) {
   const conditions = [];
-  if (profile.wind) conditions.push(`Crosswind up to ${profile.wind} u/s`);
+  if (profile.wind) conditions.push(`Crosswind up to ${profile.wind * windScaleFor(difficulty)} u/s`);
+  if (profile.fallingShards?.length) conditions.push('Falling shards');
   if (profile.walls.some(({ sweep, sway, turnRate }) => sweep || sway || turnRate)) conditions.push('Moving barriers');
   if (profile.fields.length) conditions.push('Force fields');
   if (profile.zones?.some(({ type }) => type === 'sand')) conditions.push('Sand traps');
@@ -44,10 +46,11 @@ function courseConditions(profile) {
 }
 
 export class SystemHud {
-  constructor(root, system, onReady, { protectHealth = 3, destroyHealth = 3 } = {}) {
+  constructor(root, system, onReady, { protectHealth = 3, destroyHealth = 3, difficulty } = {}) {
     this.root = root;
     this.system = system;
     this.onReady = onReady;
+    this.difficulty = difficulty;
     this.systemCounterValues = {};
     this.mobilePanels = new MobileMapPanels(root);
     this.create(protectHealth, destroyHealth);
@@ -266,7 +269,7 @@ export class SystemHud {
       [fields.values.reserve, Math.floor(planet.reserve).toLocaleString()],
       [fields.values.harvest, Math.floor(pendingHarvest).toLocaleString()],
       [fields.courseName, profile.name], [fields.defenses, `${count} ${count === 1 ? 'defense' : 'defenses'}`],
-      [fields.conditions, courseConditions(profile)]
+      [fields.conditions, courseConditions(profile, this.difficulty)]
     ];
     for (const [node, value] of text) {
       if (node.textContent !== value) node.textContent = value;

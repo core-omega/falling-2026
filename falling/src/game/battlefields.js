@@ -2,9 +2,9 @@
 // Bumpers are [x, z, radius]; fields are [x, z, radius, pull, drift, pulse period].
 const battlefields = {
   forest: {
-    name: 'Canopy Run', ground: '#112d22', accent: '#76d991', obstacle: '#50784a', pattern: 0,
+    name: 'Forest Green', ground: '#112d22', accent: '#76d991', obstacle: '#50784a', pattern: 0,
     turf: '#417543',
-    rules: 'Two offset glades are linked by swinging roots. Bank off the mushroom caps or ride the pollen eddy.',
+    rules: 'Mushroom bumpers; Swinging walls; Spore clouds',
     outline: [[-20, -3.5, 3.5], [-17, -6.1, 6.7], [-12, -5.3, 9.4], [-6, -3.8, 8.2],
       [0, -7, 6.1], [6, -9.7, 5], [12, -7, 5.2], [17, -4.3, 4.3], [20, -2.7, 2.7]],
     bumpers: [[-5.4, 5.1, 1.25], [1.2, -3.8, 0.85], [5.6, -10.4, 1.25]],
@@ -15,9 +15,9 @@ const battlefields = {
     fields: [[-3.6, 0, 3.4, 8, 0.7]]
   },
   terran: {
-    name: 'Relay Foundry', ground: '#142e40', accent: '#73c6ef', obstacle: '#6d9ab3', pattern: 1,
+    name: 'Mediocre Indoors', ground: '#142e40', accent: '#73c6ef', obstacle: '#6d9ab3', pattern: 1,
     turf: '#345f6c',
-    rules: 'Time the spinning turnstile through the central throat. A sliding gate sweeps the far approach.',
+    rules: 'Spinning turnstile; Sliding gate',
     outline: [[-20, -3.7, 3.7], [-16, -7.7, 7.7], [-9, -7.7, 7.7], [-5, -4.7, 4.7],
       [3, -4.7, 4.7], [7, -8.5, 8.5], [12, -8.5, 8.5], [17, -4.5, 4.5], [20, -2.7, 2.7]],
     bumpers: [[-5.4, 8.3, 0.9], [5.4, 8.3, 0.9]],
@@ -28,9 +28,9 @@ const battlefields = {
     fields: []
   },
   desert: {
-    name: 'Glass Dunes', ground: '#482b18', accent: '#ffcb81', obstacle: '#cd914b', pattern: 2,
+    name: 'Deserted Hills', ground: '#482b18', accent: '#ffcb81', obstacle: '#cd914b', pattern: 2,
     turf: '#88774c',
-    rules: 'Crosswinds bend shots around a long dogleg. Deep sand bunkers sap their speed.',
+    rules: 'Crosswinds; Sand traps; Obstacles',
     outline: [[-20, -3.6, 3.8], [-16, -5.8, 6.9], [-10, -3.4, 8.8], [-3, -2.8, 10],
       [4, -4, 9.7], [10, -6.2, 7.5], [17, -4.5, 4.2], [20, -2.8, 2.7]],
     bumpers: [[0.3, 3.7, 1.28], [6.4, -7, 1.3]],
@@ -43,9 +43,9 @@ const battlefields = {
     wind: 15, windDuration: [6, 12]
   },
   fire: {
-    name: 'Cinder Rift', ground: '#321111', accent: '#ff8865', obstacle: '#dd6541', pattern: 3,
+    name: 'Cinder Hollow', ground: '#321111', accent: '#ff8865', obstacle: '#dd6541', pattern: 3,
     turf: '#734433',
-    rules: 'A narrow bridge spans the rift. Flare vents pulse on and off, pushing shots outward while lit.',
+    rules: 'Narrow pass; Heat vents',
     outline: [[-20, -3.5, 3.5], [-16, -7.6, 6.8], [-10, -8.3, 6], [-4, -4.6, 4.4],
       [-1, -2.8, 3.2], [2, -2.8, 3.2], [7, -6.7, 8], [13, -6.4, 6.8], [20, -2.8, 2.8]],
     bumpers: [[-5.2, -10.6, 1.05], [4.3, 8.6, 1.05]],
@@ -53,9 +53,9 @@ const battlefields = {
     fields: [[-2.1, 6.4, 3.4, -52, 0.25, 3.8], [1.5, -7, 3.4, -47, 0.35, 4.7]]
   },
   ocean: {
-    name: 'Tidal Channel', ground: '#0b3139', accent: '#51dfeb', obstacle: '#398f9e', pattern: 4,
+    name: 'Oceanic Open', ground: '#0b3139', accent: '#51dfeb', obstacle: '#398f9e', pattern: 4,
     turf: '#276770',
-    rules: 'Two marked currents carry shots in opposite directions through the S-bend. The wind shifts above them.',
+    rules: 'Currents; Crosswinds',
     outline: [[-20, -3.5, 3.6], [-17, -6, 5.1], [-12, -8.8, 2.4], [-7, -8.3, 3.4],
       [-2, -5.4, 5.2], [4, -3.3, 8.9], [9, -3.7, 9.2], [15, -5.9, 6.2], [20, -2.8, 2.8]],
     bumpers: [[4.7, 6.2, 0.8], [-5.7, -8.6, 1]],
@@ -68,9 +68,9 @@ const battlefields = {
     wind: 19, windDuration: [5, 10]
   },
   ice: {
-    name: 'Glacier Mirror', ground: '#1a394d', accent: '#c2f1ff', obstacle: '#94c8e1', pattern: 5,
+    name: 'Glacier\'s Rest', ground: '#1a394d', accent: '#c2f1ff', obstacle: '#94c8e1', pattern: 5,
     turf: '#548595',
-    rules: 'Angled ice fins mirror shots into new lanes. Wide side banks leave room for ricochets.',
+    rules: 'Ice fins; Falling shards',
     outline: [[-20, -4.5, 4.5], [-15, -6.7, 7.1], [-10, -9.8, 6.8], [-5, -8.2, 9.6],
       [0, -9.8, 8.1], [5, -8.1, 9.8], [11, -9.4, 7.1], [17, -4.4, 4.4], [20, -2.8, 2.8]],
     bumpers: [[-6.2, 4.4, 0.8], [6, -5.6, 0.92]],
@@ -79,12 +79,17 @@ const battlefields = {
       { x: 2.6, z: -0.9, width: 4.5, depth: 0.27, angle: 0.72 },
       { x: -2.7, z: -7.7, width: 3.9, depth: 0.27, angle: -0.62 }
     ],
+    fallingShards: [
+      { x: 1.2, z: 9, phase: 0 },
+      { x: -1.5, z: 1.8, phase: 2 },
+      { x: 1.4, z: -5, phase: 4 }
+    ],
     fields: [], bounce: 1
   },
   volcanic: {
-    name: 'Obsidian Caldera', ground: '#281c30', accent: '#ffa37e', obstacle: '#926278', pattern: 6,
+    name: 'Thermal Wastes', ground: '#281c30', accent: '#ffa37e', obstacle: '#926278', pattern: 6,
     turf: '#63545c',
-    rules: 'Massive basalt blocks split the caldera into side lanes. The central vent pushes shots toward the rim.',
+    rules: 'Obstacles; Thermal vent',
     outline: [[-20, -3.8, 3.8], [-16, -5.8, 5.8], [-12, -4.2, 4.2], [-7, -8.1, 7.7],
       [-2, -10, 10], [5, -9.6, 9.6], [10, -7.2, 7], [14, -4.6, 4.6], [20, -2.9, 2.9]],
     bumpers: [[-6.1, 1.2, 1.25], [6.3, -3.5, 1.22]],
@@ -95,9 +100,9 @@ const battlefields = {
     fields: [[0, 0.5, 4.4, -35, 0.3]]
   },
   gas: {
-    name: 'Storm Belt', ground: '#38233c', accent: '#e1a0f4', obstacle: '#ad79ba', pattern: 7,
+    name: 'Giant\'s Hole', ground: '#38233c', accent: '#e1a0f4', obstacle: '#ad79ba', pattern: 7,
     turf: '#724d7d',
-    rules: 'Counter-rotating gates guard alternate bends. Drifting gravity wells and jet streams pull shots off course.',
+    rules: 'Rotating walls; Crosswinds; Gravity shifts',
     outline: [[-20, -3.8, 3.8], [-16, -5.7, 7.2], [-10, -3.8, 9.3], [-4, -7.4, 5.7],
       [2, -9.7, 4.5], [8, -7.1, 7.4], [13, -5, 8.2], [17, -4.3, 4.3], [20, -2.7, 2.7]],
     bumpers: [],

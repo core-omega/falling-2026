@@ -6,7 +6,7 @@ import { arenaEdges, canBuildFortification, COURSE_HALF_LENGTH, COURSE_LENGTH, F
 import { hasEmitter, TRACK_TYPES, trackPoints, trackStarts } from './track-shape.js';
 import { applyCourseField, applyCourseZones, battlefieldFor,
   createWindSchedule, sampleCourseField, sampleCourseWall, windAt } from './battlefields.js';
-import { difficultyFor } from './difficulty.js';
+import { difficultyFor, windScaleFor } from './difficulty.js';
 import { predictRaidShot } from './raid-shot.js';
 import { paintZone, styleBaffle, styleBumper } from '../environment/hazard-sculpture.js';
 import { DefenseBumper } from './defense-bumper.js';
@@ -24,6 +24,10 @@ const SHOT_LIFETIME = 3.8;
 const VOLLEY_SHOTS = 3;
 const VOLLEY_SPREAD = THREE.MathUtils.degToRad(5.5);
 const RELOAD_PRICE_STEP = 4;
+function shardHeight(phase) {
+  return phase < 3 ? 0.75 + 4.25 * phase / 3
+    : phase < 4.5 ? 5 : phase < 5 ? 5 - 4.25 * (phase - 4.5) / 0.5 : 0.75;
+}
 // Indexed by the battlefield pattern. Zero aims directly at the green.
 const RAID_ANGLES = [
   [0, -8, -34, 0, -66, 28], [0, -6, -62, 0, -72, 50], [0, -22, -64, 0, 60, -62],
@@ -39,7 +43,9 @@ export class Encounter {
     this.playSound = playSound;
     this.battlefield = battlefield;
     this.runSeconds = runSeconds;
-    this.windSchedule = createWindSchedule(battlefield, runSeconds + SHOT_LIFETIME);
+    const windScale = windScaleFor(difficulty);
+    this.windSchedule = createWindSchedule(battlefield, runSeconds + SHOT_LIFETIME)
+      .map((gust) => ({ ...gust, speed: gust.speed * windScale }));
     this.defenses = defenses;
     this.fortify = fortify;
     this.bumperControl = bumperControl;
@@ -165,6 +171,7 @@ export class Encounter {
     this.drops = [];
     this.shields = [];
     this.movingWalls = [];
+    this.fallingShards = [];
     for (const item of this.hazardVisuals ?? []) {
       this.scene.remove(item.mesh);
       item.geometry.dispose();
@@ -254,6 +261,23 @@ export class Encounter {
       item.visuals = styleBaffle(wall.mesh, plan, this.battlefield);
       this.bumperObstacles.add(item);
       if (moving) this.movingWalls.push({ body: wall.body, x, z, angle, sweep, sway, turnRate });
+    }
+    for (const shard of this.battlefield.fallingShards ?? []) {
+      const marker = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.85, 32),
+        new THREE.MeshBasicMaterial({ color: '#c2f1ff', transparent: true, opacity: 0.7, side: THREE.DoubleSide }));
+      marker.rotation.x = -Math.PI / 2;
+      marker.position.set(shard.x, 0.04, shard.z);
+      this.scene.add(marker);
+      this.hazardVisuals.push({ mesh: marker, geometry: marker.geometry, material: marker.material });
+      const body = this.box({ x: 1.1, y: 1.5, z: 1.1 }, new THREE.Vector3(shard.x, shardHeight(shard.phase), shard.z),
+        obstacle, false, true, Math.PI / 4, true, bounce);
+      const item = this.objects.at(-1);
+      item.geometry.dispose();
+      item.geometry = new THREE.OctahedronGeometry(0.8);
+      body.mesh.geometry = item.geometry;
+      body.mesh.scale.y = 1.35;
+      this.bumperObstacles.add(item);
+      this.fallingShards.push({ ...shard, body: body.body, marker });
     }
   }
 
@@ -686,6 +710,13 @@ export class Encounter {
       for (const wall of this.movingWalls) {
         sampleCourseWall(wall, this.runElapsed, this.wallPose);
         this.physics.moveKinematic(wall.body, new THREE.Vector3(this.wallPose.x, 0.45, wall.z), step, this.wallPose.angle);
+      }
+      for (const shard of this.fallingShards) {
+        const phase = (this.runElapsed + shard.phase) % 6;
+        // The shard rises slowly, pauses overhead, then drops and rests briefly.
+        const height = shardHeight(phase);
+        shard.marker.material.opacity = phase >= 3 && phase < 5 ? 0.4 + 0.5 * Math.abs(Math.sin(phase * 10)) : 0.3;
+        this.physics.moveKinematic(shard.body, new THREE.Vector3(shard.x, height, shard.z), step, Math.PI / 4);
       }
       const wind = windAt(this.windSchedule, this.runElapsed)?.speed ?? 0;
       for (const ball of this.balls) {

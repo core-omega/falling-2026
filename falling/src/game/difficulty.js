@@ -22,3 +22,7 @@ export function isDifficulty(value) {
 export function difficultyFor(value) {
   return DIFFICULTIES[isDifficulty(value) ? value : DEFAULT_DIFFICULTY];
 }
+
+export function windScaleFor(value) {
+  return (isDifficulty(value) ? value : DEFAULT_DIFFICULTY) === 'easy' ? 0.5 : 1;
+}

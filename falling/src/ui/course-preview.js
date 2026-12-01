@@ -92,6 +92,7 @@ function drawCourse(context, canvas, profile, defenses) {
     barrier(context, { ...wall, depth: Math.max(wall.depth, 0.36) }, profile.obstacle, profile.accent);
   }
   for (const [x, z, radius] of profile.bumpers) disk(context, x, z, radius, profile.obstacle, profile.accent);
+  for (const { x, z } of profile.fallingShards ?? []) disk(context, x, z, 0.8, '#c2f1ff55', profile.accent);
   for (const item of defenses) {
     if (Object.hasOwn(FORTIFICATIONS, item.type)) {
       const { width, depth } = FORTIFICATIONS[item.type];
