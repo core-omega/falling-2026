@@ -11,8 +11,9 @@ function element(tag, className, text = '') {
 }
 
 export class StrategicTrackHud {
-  constructor(root, { track, planetName, onCell, onTarget, onTip, onRearm }) {
+  constructor(root, { track, planetName, onCell, onTarget, onTip, onRearm, touchInput = false }) {
     this.track = track;
+    this.touchInput = touchInput;
     this.planetName = planetName;
     this.focusedCell = TRACK_START;
     this.panel = element('section', 'strategic-track');
@@ -106,7 +107,7 @@ export class StrategicTrackHud {
     const editing = canEdit && phase === 'draft' && !paused;
     const visibleRoute = canEdit || phase !== 'draft' ? route : [TRACK_START];
     this.status.textContent = editing
-      ? `${this.track.cost}/${TRACK_LIMIT} laid · Click a neighboring cell to extend or a laid domino to trim.`
+      ? `${this.track.cost}/${TRACK_LIMIT} laid · ${this.touchInput ? 'Tap' : 'Click'} an adjacent cell to extend the route, or a domino to trim it.`
       : { draft: 'Protect has not tipped a track.', running: 'One domino falls every half year.',
         complete: canEdit ? 'Track finished. Run it again or edit the route.' : 'Protect’s track has finished.' }[phase];
     if (sitesRenewed) {

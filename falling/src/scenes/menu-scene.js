@@ -109,7 +109,7 @@ export class MenuScene {
       const { createReadyArena } = await import('./ready-arena.js');
       game = await createReadyArena(this.manager, checkpoint.role, { checkpoint });
     } catch {
-      this.menuStatus.textContent = 'Unable to load the saved match.';
+      this.menuStatus.textContent = 'Couldn’t load the saved match.';
       this.setMenuBusy(false);
       return;
     }

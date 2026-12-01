@@ -421,6 +421,7 @@ export class GameScene {
     this.invasionHud = new InvasionHud(this.mapNotices);
     this.trackHud = new StrategicTrackHud(this.manager.uiRoot, {
       track: this.strategicTrack,
+      touchInput: this.manager.touchInput,
       planetName: this.planetName,
       onCell: (cell) => {
         if (this.paused || this.selectedRole !== PLANET_OWNERS.PROTECT || this.tutorialRequested

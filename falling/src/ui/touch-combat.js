@@ -56,7 +56,7 @@ export class TouchCombat {
       this.volley = button('Volley', 'Fire a volley', () => {
         if (fire(true)) this.closeAmmo();
       });
-      this.reload = button('Reload', 'Buy a round', reload);
+      this.reload = button('Reload', 'Buy a shot', reload);
       ammoActions.append(this.volley, this.reload);
       this.ammo.append(this.ammoSummary, ammoActions);
       this.fire = button('Fire', 'Fire a shot', () => {

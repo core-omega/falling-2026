@@ -23,5 +23,5 @@ async function startGame() {
 
 startGame().catch((error) => {
   console.error('Unable to start Falling.', error);
-  uiRoot.innerHTML = '<p class="fatal-error">Unable to start the game. Check the console.</p>';
+  uiRoot.innerHTML = '<p class="fatal-error">Couldn’t start the game. Reload the page or check the browser console.</p>';
 });

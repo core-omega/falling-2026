@@ -15,7 +15,7 @@ export const TRACK_BONUSES = Object.freeze([
   { id: 'slipstream', symbol: '»', name: 'Slipstream', summary: '+60% Protect movement speed for two years', duration: 2, speed: 1.6 },
   { id: 'fabrication', symbol: '▣', name: 'Fabrication', summary: 'Replenish two dominoes', amount: 2 },
   { id: 'cannon', symbol: '⊕', name: 'Orbital cannon',
-    summary: `Deploy a cannon that hits Destroy for 1 health after ${CANNON_WINDOW_SECONDS}s on the strategic map unless captured` }
+    summary: `Deploy a cannon that hits Destroy for 1 health after ${CANNON_WINDOW_SECONDS}s on the map unless captured` }
 ]);
 
 // Each layout allows a route to any pair of sites within the track limit.
@@ -96,7 +96,7 @@ export class StrategicTrack {
     this.outcomes = new Map();
     this.layoutIndex = 0;
     this.availableBonuses = TRACK_BONUSES.map((bonus) => bonus.id === 'cannon' ? { ...bonus,
-      summary: `Deploy a cannon that hits Destroy for 1 health after ${cannonSeconds}s on the strategic map unless captured`
+      summary: `Deploy a cannon that hits Destroy for 1 health after ${cannonSeconds}s on the map unless captured`
     } : bonus);
     this.sites = SITE_LAYOUTS[0].map((cell, index) => ({
       ...this.availableBonuses.find(({ id }) => id === OPENING_TYPES[index]), cell

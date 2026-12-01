@@ -797,7 +797,7 @@ export class PlanetGridScene {
     ui.back.hidden = this.autoDefend && phase !== 'loading';
     ui.runButton.disabled = !planning || cost > balance;
     ui.back.textContent = this.fortify && this.layoutChanged ? 'Leave without saving'
-      : isLive ? (this.defending ? 'Leave defense' : 'Leave invasion') : 'Return to arena';
+      : isLive ? (this.defending ? 'Leave defense' : 'Leave invasion') : 'Return to map';
     this.manager.renderer.domElement.classList.toggle('is-turret-aiming', isLive && !this.defending);
     this.updatePointer();
     this.updateTrajectory();
@@ -889,13 +889,13 @@ export class PlanetGridScene {
     if (isLive) {
       ui.liveReadout.textContent = `${shots} ${shots === 1 ? 'shot' : 'shots'}`;
       for (const [index, pip] of ui.ammoPips.entries()) pip.classList.toggle('is-loaded', index < shots);
-      ui.reloadButton.textContent = `+ Load · ${this.encounter.reloadCost}`;
+      ui.reloadButton.textContent = `Reload · ${this.encounter.reloadCost}`;
       ui.reloadButton.disabled = !this.canReload;
     }
     ui.hints.textContent = isLive ? (this.touch.active ? (this.touchAim ? '' : 'Tap the course to aim')
       : 'Click fire · Shift-click volley · Space jump · WASD move · R reload')
       : planning ? (this.platform ? 'Destroy the green before the invasion clock runs out.'
-        : 'Choose how many rounds to load before entering the course') : '';
+        : 'Choose how many shots to load before entering the course') : '';
   }
 
   updateTouchCombat() {
@@ -941,7 +941,7 @@ export class PlanetGridScene {
     const ui = this.ui;
     this.captureElapsed = 0;
     ui.captureTitle.textContent = title;
-    ui.captureStatus.textContent = failedDetail ? `${failedDetail} Returning to the strategic map.` : 'Returning to the strategic map';
+    ui.captureStatus.textContent = failedDetail ? `${failedDetail} Returning to the map.` : 'Returning to the map';
     ui.capture.classList.toggle('is-defended', Boolean(failedDetail) && this.defending);
     ui.capture.classList.toggle('is-failed', Boolean(failedDetail) && !this.defending);
     ui.captureProgress.max = CAPTURE_DISPLAY_SECONDS;

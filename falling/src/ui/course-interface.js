@@ -118,7 +118,7 @@ export function createCourseInterface(root, { fortify, defending, groundDefenses
     menuAction('Deselect or finish route', controls.cancel).classList.add('course-touch-only');
   }
   ui.collectButton = menuAction('Collect owned energy', controls.collect);
-  ui.back = menuAction('Return to arena', controls.back);
+  ui.back = menuAction('Return to map', controls.back);
   utilities.append(menuItems);
 
   if (fortify) {
@@ -202,7 +202,7 @@ export function createCourseInterface(root, { fortify, defending, groundDefenses
       ui.shell.append(ui.fireCountdown, ui.fireAlert);
     } else {
       const ammo = Math.max(1, Math.min(MAX_SHOTS, Math.floor(balance / TOOL_COSTS.launcher)));
-      ui.ammoRange = range('Starting ammunition', 1, MAX_SHOTS, ammo, 1, controls.changeAmmo);
+      ui.ammoRange = range('Starting ammo', 1, MAX_SHOTS, ammo, 1, controls.changeAmmo);
       tray.append(ui.ammoRange.container);
       ui.liveHud = element('div', 'course-magazine');
       const pips = element('div', 'course-magazine__pips');
@@ -210,9 +210,9 @@ export function createCourseInterface(root, { fortify, defending, groundDefenses
       ui.ammoPips = Array.from({ length: MAX_SHOTS }, () => element('i'));
       pips.append(...ui.ammoPips);
       ui.liveReadout = element('strong');
-      ui.reloadButton = action('course-reload', `+ Load · ${TOOL_COSTS.launcher}`, controls.reload);
+      ui.reloadButton = action('course-reload', `Reload · ${TOOL_COSTS.launcher}`, controls.reload);
       ui.reloadButton.setAttribute('aria-keyshortcuts', 'R');
-      ui.reloadButton.title = 'Load shot (R)';
+      ui.reloadButton.title = 'Reload (R)';
       ui.liveHud.append(ui.liveReadout, pips, ui.reloadButton);
       tray.append(ui.liveHud);
     }
@@ -225,7 +225,7 @@ export function createCourseInterface(root, { fortify, defending, groundDefenses
     const announcement = element('div', 'course-capture__announcement');
     announcement.setAttribute('role', 'status');
     ui.captureTitle = element('h2', 'course-capture__title', 'Planet conquered');
-    ui.captureStatus = element('p', 'course-capture__status', 'Returning to the strategic map');
+    ui.captureStatus = element('p', 'course-capture__status', 'Returning to the map');
     announcement.append(
       element('p', 'course-capture__planet', planetName),
       ui.captureTitle,

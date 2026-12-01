@@ -302,12 +302,12 @@ export class DominoGame {
       try {
         await this.createPhysics(previousEngine);
         this.resetRunState();
-        this.setStatus('Could not apply selection; restored previous simulation');
+        this.setStatus('Couldn’t apply selection; restored previous simulation');
       } catch (restoreError) {
         console.error(`Unable to restore ${previousEngine}.`, restoreError);
-        this.loading.textContent = 'Could not load the physics engine. Check the console for details.';
+        this.loading.textContent = 'Couldn’t load the physics engine. Check the browser console for details.';
         this.loading.classList.remove('is-hidden');
-        this.setStatus('Physics engine failed to load');
+        this.setStatus('Couldn’t load the physics engine');
       }
     } finally {
       this.engineChangeInProgress = false;
@@ -338,8 +338,8 @@ export class DominoGame {
 
   reportInitializationError(error) {
     console.error('Unable to initialize the domino simulation.', error);
-    this.loading.textContent = 'Could not load the physics engine. Check the console for details.';
-    this.setStatus('Physics engine failed to load');
+    this.loading.textContent = 'Couldn’t load the physics engine. Check the browser console for details.';
+    this.setStatus('Couldn’t load the physics engine');
   }
 
   dispose() {

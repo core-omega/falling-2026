@@ -10,7 +10,7 @@ const SHOT_LESSONS = [
   ['shot', 'Move the mouse to aim at the green. Click to fire.', 'Tap the green to aim. Follow the orange shot guide, then tap Fire.'],
   ['volley', 'Shift-click to launch a volley of up to three shots.', 'Open Ammo and tap Volley to fire several shots together.'],
   ['jump', 'Press Space while your latest shots are in flight to make them jump.', 'Tap the large Jump button while your shots are in flight.'],
-  ['reload', 'Press R to buy a round. Each reload raises the next price.', 'Open Ammo and tap Reload to buy a round. Each reload raises the next price.'],
+  ['reload', 'Press R to buy a shot. Each reload raises the next price.', 'Open Ammo and tap Reload to buy a shot. Each reload raises the next price.'],
   ['hit', 'Hit the green from the launch end. The target health bar drops on impact.']
 ];
 
@@ -104,7 +104,7 @@ export class GameTutorial {
       combat: this.protecting ? `${touch ? 'Drag the Move pad' : 'Use WASD'} to move the bumper into the center lane and deflect a shot.`
         : 'Set your starting ammo and choose Begin invasion to deploy the turret.',
       defenseReady: 'Shot deflected. Return to the map to learn how to deploy an orbital cannon.',
-      weaponsReady: 'Captured planets lose stability over time. At 0% they collapse and cost Protect one health. Return to the map to practice intercepting a cannon.',
+      weaponsReady: 'Captured planets lose stability. At 0%, they collapse and Protect loses one health. Return to the map to practice intercepting a cannon.',
       cannonOverview: 'Protect unlocks bonuses by routing falling dominoes through marked sites. Run a sample route to deploy an orbital cannon.',
       cannonDemo: 'Watch the chain reach Orbital cannon. In a match, each domino takes half a strategic year to fall.',
       cannonWatch: 'Watch the cannon countdown above this prompt. The cannon fires automatically unless Destroy captures it first.',
