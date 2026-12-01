@@ -1,0 +1,2 @@
+export const CANNON_WINDOW_SECONDS = 45;
+export const CANNON_INVASION_SECONDS = 90;

@@ -1,0 +1,64 @@
+.mobile-map-controls[hidden] { display: none; }
+
+#ui-root.is-compact-map { --map-dock-bottom: max(8px, env(safe-area-inset-bottom)); }
+
+.mobile-map-controls {
+  position: fixed;
+  z-index: 16;
+  right: 8px;
+  bottom: var(--map-dock-bottom);
+  left: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  width: min(34rem, calc(100vw - 16px));
+  margin-inline: auto;
+  padding: 4px;
+  border: 1px solid #36515a;
+  border-radius: 9px;
+  background: #09151ef5;
+  pointer-events: auto;
+}
+
+.mobile-map-controls button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 3px 2px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: #172a32;
+  color: #d6f2ea;
+  font: 600 clamp(.67rem, 2.9vw, .85rem) "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.mobile-map-controls button[aria-expanded='true'] { border-color: #8ad2bd; background: #284741; }
+.mobile-map-controls button:disabled { opacity: .42; }
+.mobile-map-controls button:focus-visible { outline: 2px solid #a5f0d9; outline-offset: -2px; }
+
+#ui-root.is-compact-map > .mobile-map-panel {
+  z-index: 15;
+  top: auto;
+  right: 8px;
+  bottom: calc(var(--map-dock-bottom) + 59px);
+  left: 8px;
+  width: min(34rem, calc(100vw - 16px));
+  max-height: min(53dvh, 26rem);
+  margin-inline: auto;
+  padding: 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: none;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+#ui-root.is-compact-map > .mobile-map-panel:not([data-mobile-open='true']) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#ui-root.is-compact-map > .strategic-track { display: grid; }
+#ui-root.is-compact-map > .strategic-track .strategic-track__board { height: clamp(105px, 24dvh, 175px); }
+#ui-root.is-compact-map > .cosmos-console .cosmos-console__entry { display: grid; }
+#ui-root.is-compact-map > .cosmos-console .cosmos-console__entry span:last-child { display: block; }

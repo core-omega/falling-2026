@@ -1,0 +1,87 @@
+#ui-root:has(> .planet-status) { --planet-panel-height: min(51dvh, 390px); }
+#ui-root:has(> .planet-status) > .strategic-track {
+  max-height: max(105px, calc(100dvh - var(--planet-panel-height) - 48px
+    - var(--map-panel-offset, 0px) - var(--planet-dock-clearance, 0px)));
+}
+
+.planet-status {
+  --planet-owner: #bccfda;
+  width: min(348px, calc(50vw - 27px));
+  max-height: var(--planet-panel-height, 390px);
+  padding: 11px 12px;
+  overflow-y: auto;
+  border-top: 2px solid var(--planet-owner);
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+
+.planet-status[data-owner='creator'] { --planet-owner: #84cdff; }
+.planet-status[data-owner='destroyer'] { --planet-owner: #ff9aa3; }
+.planet-status__heading, .planet-status__stability, .planet-status__course-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+
+.planet-status__title { margin: 0; color: #f0f7f5; font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.25; }
+.planet-status__biome { color: #a0b9b2; font-size: .69rem; text-transform: capitalize; }
+.planet-status__owner {
+  padding: 1px 6px;
+  border: 1px solid var(--planet-owner);
+  border-radius: 3px;
+  color: var(--planet-owner);
+  font-size: .69rem;
+  white-space: nowrap;
+}
+
+.planet-status__telemetry { margin-top: 8px; }
+.planet-status__stability { flex-wrap: wrap; gap: 2px 10px; }
+.planet-status__stability strong { color: #e2f5e6; }
+.planet-status__stability span { color: #a8c2b6; font-size: .68rem; }
+.planet-status[data-condition='critical'] .planet-status__stability span { color: #ffc28d; }
+.planet-status meter { display: block; width: 100%; height: 7px; margin: 3px 0 6px; }
+.planet-status meter::-webkit-meter-bar { border: 0; border-radius: 2px; background: #203037; }
+.planet-status meter::-webkit-meter-optimum-value { background: var(--planet-owner); }
+.planet-status meter::-moz-meter-bar { background: var(--planet-owner); }
+
+.planet-status__metrics { display: grid; grid-template-columns: 1.25fr .87fr .88fr; gap: 6px 10px; margin: 0; }
+.planet-status__metrics div { min-width: 0; }
+.planet-status__metrics dt { color: #a8c2b6; font-size: .65rem; line-height: 1.2; }
+.planet-status__metrics dd { margin: 2px 0 0; color: #def0ea; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.planet-status__channel {
+  margin-top: 7px;
+  padding: 4px 7px;
+  border: 1px solid #547da0;
+  border-radius: 4px;
+  color: #c0ecff;
+  background: #173146;
+  font: inherit;
+  font-size: .7rem;
+  cursor: pointer;
+}
+.planet-status__channel:hover:not(:disabled) { background: #244861; }
+.planet-status__channel:disabled { opacity: .55; cursor: default; }
+.planet-status__channel[hidden] { display: none; }
+
+.planet-status__course { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid #354a47; }
+.planet-status__course-heading { margin-bottom: 4px; }
+.planet-status__course-heading strong { color: #e4f6ef; }
+.planet-status__course-heading span { color: #a4c2c7; font-size: .68rem; white-space: nowrap; }
+.planet-status__preview { display: block; width: 100%; height: auto; border: 1px solid #3a5559; border-radius: 3px; background: #091318; }
+.planet-status__legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 4px; font-size: .63rem; color: #a9c5c3; }
+.planet-status__legend [hidden], .planet-status__conditions:empty { display: none; }
+.planet-status__legend span::before { display: inline-block; width: 7px; height: 7px; margin-right: 4px; content: ''; }
+.planet-status__legend .is-launch::before { background: #ff9d92; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.planet-status__legend .is-target::before { border: 1px solid #aefbc0; border-radius: 50%; }
+.planet-status__legend .is-defense::before { height: 4px; background: #8fd7ff; vertical-align: middle; }
+.planet-status .planet-status__conditions { margin: 4px 0 0; color: #a8c2b6; font-size: .65rem; }
+
+@media (max-width: 620px) {
+  .planet-status { width: min(330px, calc(100vw - 24px)); padding: 8px 9px; }
+}
+
+@media (max-width: 760px) {
+  #ui-root:has(> .planet-status) { --planet-panel-height: min(42dvh, 334px); --planet-dock-clearance: 90px; }
+}

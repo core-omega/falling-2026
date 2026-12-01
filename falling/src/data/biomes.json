@@ -1,0 +1,74 @@
+{
+  "forest": {
+    "color": "#4fbd78",
+    "population_per_earth_surface": 2800000000,
+    "distance_weights": [
+      0.2,
+      5.0,
+      0.2
+    ]
+  },
+  "terran": {
+    "color": "#6ba9d6",
+    "population_per_earth_surface": 4200000000,
+    "distance_weights": [
+      0.3,
+      6.0,
+      0.3
+    ]
+  },
+  "desert": {
+    "color": "#d6a361",
+    "population_per_earth_surface": 0,
+    "distance_weights": [
+      5.0,
+      3.0,
+      0.5
+    ]
+  },
+  "fire": {
+    "color": "#ed7047",
+    "population_per_earth_surface": 0,
+    "distance_weights": [
+      7.0,
+      0.8,
+      0.1
+    ]
+  },
+  "ocean": {
+    "color": "#3988da",
+    "population_per_earth_surface": 2100000000,
+    "distance_weights": [
+      0.1,
+      4.0,
+      0.5
+    ]
+  },
+  "ice": {
+    "color": "#b9e6f2",
+    "population_per_earth_surface": 0,
+    "distance_weights": [
+      0.1,
+      0.8,
+      7.0
+    ]
+  },
+  "volcanic": {
+    "color": "#8e5964",
+    "population_per_earth_surface": 0,
+    "distance_weights": [
+      5.0,
+      1.0,
+      0.3
+    ]
+  },
+  "gas": {
+    "color": "#c78ccc",
+    "population_per_earth_surface": 0,
+    "distance_weights": [
+      0.1,
+      1.0,
+      6.0
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "system": "Sigma Crucis",
+  "year": 0,
+  "planets": [
+    {
+      "type": "desert",
+      "size": 0.6,
+      "orbit": 0.3,
+      "period": 1440.4279861133623,
+      "start": 4.141094454447269,
+      "inhabitants": 0
+    },
+    {
+      "type": "desert",
+      "size": 0.96,
+      "orbit": 0.54,
+      "period": 3478.5664851340102,
+      "start": 6.282616166389862,
+      "inhabitants": 0
+    },
+    {
+      "type": "desert",
+      "size": 0.86,
+      "orbit": 0.9,
+      "period": 7484.683369777384,
+      "start": 0.8432034637203755,
+      "inhabitants": 0
+    },
+    {
+      "type": "forest",
+      "size": 0.6,
+      "orbit": 1.56,
+      "period": 17080.342150471584,
+      "start": 5.641911626374759,
+      "inhabitants": 1008000000
+    },
+    {
+      "type": "forest",
+      "size": 1.17,
+      "orbit": 2.64,
+      "period": 37602.399476872284,
+      "start": 1.873728984337153,
+      "inhabitants": 3832920000
+    },
+    {
+      "type": "ocean",
+      "size": 1.15,
+      "orbit": 4.41,
+      "period": 81183.45925692515,
+      "start": 6.117688104271299,
+      "inhabitants": 2777250000
+    },
+    {
+      "type": "gas",
+      "size": 1.31,
+      "orbit": 6.93,
+      "period": 159922.48167495904,
+      "start": 2.052185146786159,
+      "inhabitants": 0
+    },
+    {
+      "type": "ice",
+      "size": 1.06,
+      "orbit": 12.0,
+      "period": 364402.65932540916,
+      "start": 1.7407395301614514,
+      "inhabitants": 0
+    }
+  ]
+}

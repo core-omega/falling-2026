@@ -1,0 +1,113 @@
+.strategic-track {
+  --track-active: #9ae8bd;
+  position: fixed;
+  z-index: 7;
+  top: calc(18px + var(--map-panel-offset, 0px));
+  left: 18px;
+  width: min(340px, calc(50vw - 27px));
+  max-height: calc(100dvh - 92px - var(--map-panel-offset, 0px));
+  overflow: auto;
+  padding: 12px;
+  color: #e4f6ee;
+  background: linear-gradient(#0c171c, #0c171c) left / 12px 100% no-repeat,
+    linear-gradient(#0c171c, #0c171c) right / 12px 100% no-repeat;
+  border: 1px solid #405e5d;
+  border-radius: 9px;
+  box-shadow: 0 9px 26px #0005;
+  font: 500 0.76rem/1.36 "Segoe UI", sans-serif;
+  pointer-events: auto;
+}
+
+.strategic-track [hidden], .strategic-track__footer span:empty { display: none; }
+.strategic-track__heading { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.strategic-track__title { margin: 0; font-size: 1rem; }
+.strategic-track__stock { display: grid; gap: 1px; text-align: right; font-variant-numeric: tabular-nums; }
+.strategic-track__stock-count { color: var(--track-active); }
+.strategic-track__recharge { color: #b4d2c5; }
+.strategic-track__status { margin: 4px 0 9px; min-height: 1rem; color: #b4d2c5; }
+
+.strategic-track__board {
+  position: relative;
+  height: 170px;
+  border: 1px solid #3d5657;
+  border-radius: 5px;
+}
+.strategic-track__cell {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.strategic-track :focus-visible { outline: 2px solid var(--track-active); outline-offset: 1px; z-index: 1; }
+.strategic-track__heading, .strategic-track__status, .strategic-track__bonuses, .strategic-track__footer {
+  margin-inline: 0;
+  background: #0c171c;
+}
+.strategic-track__heading { padding: 6px 4px 2px; }
+.strategic-track__status { padding: 3px 4px 6px; margin-block: 0; }
+.strategic-track__bonus[data-bonus="reserve"] .strategic-track__bonus-name { color: #ffd591; }
+.strategic-track__bonus[data-bonus="claim"] .strategic-track__bonus-name { color: #71baff; }
+.strategic-track__bonus[data-bonus="cannon"] .strategic-track__bonus-name { color: #74f4e3; }
+.strategic-track__bonus[data-bonus="renewal"] .strategic-track__bonus-name { color: #99f0a5; }
+.strategic-track__bonus[data-bonus="slipstream"] .strategic-track__bonus-name { color: #8fdcfd; }
+.strategic-track__bonus[data-bonus="fabrication"] .strategic-track__bonus-name { color: #dcb7ff; }
+
+.strategic-track__bonuses { display: grid; gap: 4px; margin: 0; padding-block: 8px 6px; }
+.strategic-track__bonus {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 1px 6px;
+  padding: 3px 5px;
+  border-left: 2px solid #3c5b54;
+}
+.strategic-track__bonus[data-state="planned"] { border-color: var(--track-active); }
+.strategic-track__bonus[data-state="unlocked"] { border-color: #ffd591; }
+.strategic-track__bonus[data-state="missed"] { border-color: #e99c92; }
+.strategic-track__bonus-name { white-space: nowrap; }
+.strategic-track__bonus-detail, .strategic-track__bonus-time { color: #b4d2c5; font-size: 0.68rem; }
+.strategic-track__bonus-time:not(:empty) { grid-column: 2; color: var(--track-active); }
+.strategic-track__bonus-time:empty { display: none; }
+.strategic-track__target {
+  grid-column: 2;
+  width: 100%;
+  padding: 2px;
+  color: inherit;
+  background: #172b32;
+  border: 1px solid #4a6c64;
+  border-radius: 3px;
+  font: inherit;
+}
+.strategic-track__footer { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.strategic-track__clock, .strategic-track__boost { color: var(--track-active); font-variant-numeric: tabular-nums; }
+.strategic-track__tip {
+  margin-left: auto;
+  padding: 4px 9px;
+  color: #102824;
+  background: var(--track-active);
+  border: 0;
+  border-radius: 5px;
+  font: 700 0.75rem "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.strategic-track__tip:disabled { opacity: .46; cursor: default; }
+.strategic-track__edit {
+  padding: 4px;
+  color: var(--track-active);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.strategic-track__edit:hover { text-decoration: underline; }
+
+@media (max-width: 620px) {
+  .strategic-track { top: calc(12px + var(--map-panel-offset, 0px)); left: 8px; width: calc(50vw - 12px);
+    max-height: calc(58dvh - var(--map-panel-offset, 0px)); padding: 6px; }
+  .strategic-track__heading { flex-wrap: wrap; }
+  .strategic-track__stock { text-align: left; }
+  .strategic-track__board { height: 108px; }
+  .strategic-track__bonus { grid-template-columns: 1fr; }
+  .strategic-track__bonus-time:not(:empty), .strategic-track__target { grid-column: 1; }
+}

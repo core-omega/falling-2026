@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a24" />
+    <title>Domino Run</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar">
+        <a class="brand" href="./" aria-label="Domino Run home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>DOMINO<span class="brand-light"> / 001</span></span>
+        </a>
+
+        <div class="run-status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="status">Ready to topple</span>
+        </div>
+
+        <div class="controls">
+          <label class="engine-picker">
+            <span class="engine-label">LAYOUT</span>
+            <select id="layout-select" aria-label="Domino layout">
+              <option value="line">Line · 100</option>
+              <option value="circle">Circle · 500</option>
+              <option value="switchback">Switchback · 200</option>
+              <option value="multilevel">Multilevel · 500</option>
+              <option value="color-test">Color test · 300</option>
+            </select>
+          </label>
+          <label class="engine-picker">
+            <span class="engine-label">ENGINE</span>
+            <select id="physics-engine" aria-label="Physics engine">
+              <option value="jolt">Jolt</option>
+              <option value="rapier">Rapier</option>
+            </select>
+          </label>
+          <button class="button button-quiet" id="reset" type="button">Reset</button>
+          <button class="button button-primary" id="start" type="button">
+            <span class="play-icon" aria-hidden="true"></span>
+            Start chain
+          </button>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Three-dimensional domino simulation">
+        <div id="canvas-root"></div>
+        <div class="loading" id="loading">Preparing the dominoes<span class="loading-dots">...</span></div>
+        <div class="stage-note">
+          <span class="note-index">01</span>
+          <span id="layout-description">100 dominoes <span class="note-separator">/</span> one straight line</span>
+        </div>
+        <aside
+          class="cpu-overlay"
+          title="Approximate time spent in physics steps as a share of one CPU thread. Excludes rendering and other browser work."
+          aria-label="Estimated physics CPU utilization"
+        >
+          <div class="cpu-heading">
+            <span class="cpu-label">PHYSICS CPU · EST.</span>
+            <output class="cpu-value" id="cpu-value" aria-live="off">IDLE</output>
+          </div>
+          <div class="cpu-track" aria-hidden="true"><span id="cpu-fill"></span></div>
+          <span class="cpu-caption">STEP TIME / ONE THREAD</span>
+        </aside>
+        <div class="counter" aria-live="polite">
+          <span class="counter-label">TOPPLED</span>
+          <span class="counter-value" id="counter">000</span>
+          <span class="counter-total" id="counter-total">/ 100</span>
+        </div>
+        <div class="drag-hint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

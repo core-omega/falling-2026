@@ -1,0 +1,62 @@
+.tutorial-panel {
+  --tutorial-accent: #9df9e6;
+  position: fixed;
+  z-index: 22;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(330px, calc(100vw - 24px));
+  padding: 9px 11px;
+  border: 1px solid #476868;
+  border-top: 2px solid var(--tutorial-accent);
+  border-radius: 5px;
+  background: #101f26f5;
+  color: #ebf8f5;
+  box-shadow: 0 6px 24px #0007;
+  font: 500 .8rem/1.4 "Segoe UI", sans-serif;
+  pointer-events: none;
+}
+
+.tutorial-panel[data-role='destroyer'] { --tutorial-accent: #ffb09a; }
+.tutorial-panel__heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.tutorial-panel__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+.tutorial-panel__heading h2 { margin: 0; color: var(--tutorial-accent); font-size: .87rem; }
+.tutorial-panel__instruction { margin: 6px 0 0; }
+.tutorial-panel__exit {
+  color: #e0f5f1;
+  background: #253a42;
+  border: 1px solid #627e80;
+  border-radius: 3px;
+  padding: 3px 6px;
+  white-space: nowrap;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tutorial-panel__exit:hover, .tutorial-panel__exit:focus-visible { background: #36525b; }
+.tutorial-panel__exit[hidden] { display: none; }
+.tutorial-panel.is-in-arena { top: auto; bottom: 7rem; width: min(386px, calc(100vw - 24px)); }
+
+.map-notices > .tutorial-panel {
+  position: relative;
+  inset: auto;
+  width: min(100%, 23rem);
+  transform: none;
+}
+
+#ui-root:not(.is-compact-map):has(.map-notices > .tutorial-panel:is([data-step='selectAvatar'], [data-step='moveAvatar'], [data-step='movingAvatar'])) > .strategic-track {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  #ui-root:not(.is-compact-map):has(.map-notices > .tutorial-panel) { --map-panel-offset: 95px; }
+}
+
+@media (max-width: 620px) {
+  .tutorial-panel { top: 12px; }
+  .tutorial-panel.is-in-arena { bottom: 8rem; }
+}
+
+@media (any-pointer: coarse) {
+  .tutorial-panel__exit { min-height: 37px; }
+}

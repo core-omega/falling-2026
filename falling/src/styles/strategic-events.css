@@ -1,0 +1,154 @@
+.map-notices {
+  position: fixed;
+  z-index: 22;
+  top: calc(max(10px, env(safe-area-inset-top)) + var(--developer-clearance, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: min(24rem, calc(100vw - 20px));
+  pointer-events: none;
+}
+
+.map-countdowns {
+  display: grid;
+  gap: .28rem;
+  max-width: 100%;
+  max-height: min(22dvh, 8rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+.map-countdowns:not(:has(> :not([hidden]))) { display: none; }
+
+.cannon-alerts {
+  display: grid;
+  gap: .28rem;
+  min-width: 0;
+  color: #d9f6f5;
+}
+
+.cannon-alerts[hidden], .cannon-alert__order[hidden] { display: none; }
+
+.cannon-alert {
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  padding: .45rem .65rem;
+  border: 1px solid #4ab6b27d;
+  border-radius: .27rem;
+  background: #0b1c24ed;
+  box-shadow: 0 5px 25px #0007;
+  white-space: nowrap;
+  font: .75rem/1.3 "Cascadia Code", Consolas, monospace;
+}
+
+.cannon-alert__marker {
+  width: .66rem;
+  height: .66rem;
+  border: 1px solid #82f4e8;
+  box-shadow: 0 0 8px #85efe3;
+  transform: rotate(45deg);
+}
+
+.cannon-alert__time { color: #a1e9de; font-variant-numeric: tabular-nums; }
+.cannon-alert.is-imminent .cannon-alert__time { color: #ffad83; }
+.planet-collapse-alerts .cannon-alert { border-color: #b975607d; }
+.planet-collapse-alerts .cannon-alert__marker { flex: none; border-color: #ffb89a; box-shadow: 0 0 8px #ff9878; }
+.planet-collapse-alerts .cannon-alert__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.planet-collapse-alerts .cannon-alert__time { color: #f4c9b7; }
+.planet-collapse-alerts .is-imminent .cannon-alert__time { color: #ffad83; }
+
+.cannon-alert__order {
+  pointer-events: auto;
+  border: 0;
+  padding: .26rem .48rem;
+  border-radius: .18rem;
+  color: #e5ffff;
+  background: #315b65;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cannon-alert__order:hover, .cannon-alert__order:focus-visible { background: #427b87; }
+.course-platform-clock { grid-column: 1 / -1; text-align: center; color: #a1e9de; }
+
+.invasion-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  pointer-events: auto;
+}
+
+.invasion-status {
+  display: grid;
+  gap: .27rem;
+  min-width: min(15rem, calc(100vw - 1.5rem));
+  max-width: 100%;
+  padding: .7rem 1rem;
+  border: 1px solid #973e57;
+  border-top: 2px solid #ff8294;
+  background: #1e121cec;
+  color: #ffe1e7;
+  text-align: center;
+  box-shadow: 0 .4rem 1.7rem #0008;
+}
+
+.invasion-status[hidden] { display: none; }
+.invasion-status.is-result { border-color: #bc8858; border-top-color: #ffc185; background: #211a18ed; }
+.invasion-status__title { font: 700 .78rem "Cascadia Code", Consolas, monospace; text-transform: uppercase; letter-spacing: .1em; }
+.invasion-status__detail { font-size: .86rem; }
+
+.game-outcome {
+  --outcome-accent: #83e2ff;
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at center, #0a17238a 0%, #060b13ed 76%);
+  animation: outcome-in .55s ease-out both;
+}
+
+.game-outcome[data-winner="destroyer"] { --outcome-accent: #ff8e87; }
+
+.game-outcome__panel {
+  width: min(100%, 39rem);
+  padding: clamp(2rem, 7vw, 4rem) 1.2rem;
+  text-align: center;
+  background: linear-gradient(150deg, #0f1a25ec, #090d16f0);
+  border-block: 1px solid var(--outcome-accent);
+  box-shadow: 0 1rem 5rem #0009;
+}
+
+.game-outcome__result {
+  color: var(--outcome-accent);
+  font: 600 .85rem "Cascadia Code", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+}
+
+.game-outcome h1 { margin: .35rem 0 .92rem; font-size: clamp(2.8rem, 8vw, 5.2rem); line-height: 1; }
+.game-outcome__summary { color: #c4d4e1; margin: 0 0 1.9rem; }
+.game-outcome__replay {
+  padding: .62rem 1.2rem;
+  color: #09141f;
+  border: none;
+  border-radius: .2rem;
+  background: var(--outcome-accent);
+  cursor: pointer;
+  font: 600 .94rem "Segoe UI", sans-serif;
+}
+
+.game-outcome__replay:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@keyframes outcome-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 620px) {
+  .cannon-alert { gap: .42rem; padding: .38rem .48rem; }
+}
+@media (prefers-reduced-motion: reduce) { .game-outcome { animation: none; } }

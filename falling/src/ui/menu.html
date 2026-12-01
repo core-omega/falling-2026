@@ -1,0 +1,65 @@
+<div class="menu-panel">
+  <div class="falling-title">Falling</div>
+  <nav class="menu-options" aria-label="Main menu">
+    <button class="menu-start" type="button">Start</button>
+    <button class="menu-continue" type="button" disabled>CONTINUE</button>
+    <button class="menu-system" type="button" aria-haspopup="dialog" aria-controls="system-setup-dialog">System setup</button>
+  </nav>
+  <p class="menu-status" role="status"></p>
+</div>
+
+<button class="ai-disclosure-button" type="button" aria-haspopup="dialog" aria-controls="ai-disclosure">AI DISCLOSURE</button>
+
+<dialog class="ai-disclosure-dialog" id="ai-disclosure" aria-labelledby="ai-disclosure-title">
+  <h2 id="ai-disclosure-title">AI Disclosure</h2>
+  <p>Large language models assisted development with code generation, refinement, and troubleshooting. They also helped review and describe their own use in this project for this disclosure.</p>
+  <p>The game does not make LLM requests at runtime. Core Omega Games makes final design and release decisions.</p>
+  <button class="ai-disclosure-close" type="button">Close</button>
+</dialog>
+
+<dialog class="system-setup-dialog" id="system-setup-dialog" aria-labelledby="system-setup-title">
+  <form class="system-setup">
+    <header>
+      <h2 id="system-setup-title">System setup</h2>
+    </header>
+    <div class="system-setup__body">
+      <div class="system-setup__controls">
+        <fieldset>
+          <legend>Solar system</legend>
+          <label>Planet count <input name="count" type="number" min="1" max="16" step="1" required></label>
+          <label>Numerical seed <input name="seed" type="number" min="0" max="4294967295" step="1" placeholder="Random"></label>
+          <button type="button" class="system-setup-generate">Generate system</button>
+        </fieldset>
+        <fieldset>
+          <legend>Challenge settings</legend>
+          <label>Opponent difficulty
+            <select name="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label>Protect starting health <input name="protectHealth" type="number" min="1" max="12" step="1" required></label>
+          <label>Destroy starting health <input name="destroyHealth" type="number" min="1" max="12" step="1" required></label>
+          <label>Protect starting energy <input name="protectEnergy" type="number" min="0" max="2000" step="1" required></label>
+          <label>Destroy starting energy <input name="destroyEnergy" type="number" min="0" max="2000" step="1" required></label>
+          <label>Destroy-owned stability loss per year (%) <input name="decay" type="number" min="1" max="40" step="1" required></label>
+          <label>Cannon time to fire (seconds) <input name="cannonSeconds" type="number" min="20" max="100" step="1" required></label>
+          <label class="system-setup__checkbox"><input name="enemyAi" type="checkbox"> Computer opponent</label>
+        </fieldset>
+      </div>
+      <figure class="system-setup__preview">
+        <figcaption><strong class="system-setup-name"></strong><span class="system-setup-summary"></span></figcaption>
+        <canvas width="520" height="520" role="img"></canvas>
+        <div class="system-setup-legend" aria-label="Planet types"></div>
+      </figure>
+    </div>
+    <footer>
+      <button type="button" class="system-setup-reset">Restore defaults</button>
+      <div>
+        <button type="button" class="system-setup-cancel">Cancel</button>
+        <button type="submit" class="system-setup-apply">Apply setup</button>
+      </div>
+    </footer>
+  </form>
+</dialog>

@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+.game-root,
+#canvas-root,
+#ui-root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #070b12;
+  color: #f7f1e8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.game-root {
+  position: relative;
+}
+
+#canvas-root,
+#ui-root {
+  position: absolute;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+}
+
+#canvas-root canvas {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+button, summary { touch-action: manipulation; }
+
+#ui-root {
+  pointer-events: none;
+  transition: opacity 1400ms ease;
+}
+
+#ui-root.is-confirmed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fatal-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #fff;
+  background: rgba(7, 11, 18, 0.94);
+  font-size: 1rem;
+}

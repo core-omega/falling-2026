@@ -1,0 +1,48 @@
+.intro-credit {
+  position: absolute;
+  top: 34%;
+  right: 0;
+  left: 0;
+  display: block;
+  color: #eee8dc;
+  font-size: clamp(0.7rem, 1.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 24px #000;
+  opacity: 0;
+  transition: opacity 180ms linear;
+}
+
+.tip-button {
+  position: absolute;
+  top: clamp(2rem, 8vh, 5rem);
+  left: 50%;
+  padding: 0.8rem 2rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(245, 201, 130, 0.72);
+  background: rgba(7, 11, 18, 0.78);
+  color: #f5c982;
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 350ms ease, background-color 180ms ease;
+}
+
+.tip-button:hover:not(:disabled) {
+  background: rgba(35, 29, 22, 0.92);
+}
+
+.tip-button:focus-visible {
+  outline: 2px solid #fff7e8;
+  outline-offset: 4px;
+}
+
+.tip-button.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
